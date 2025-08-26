@@ -1,0 +1,187 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationships</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+        }
+        
+        .glow-animation {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                filter: hue-rotate(0deg) saturate(100%) brightness(100%);
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            }
+            to {
+                filter: hue-rotate(360deg) saturate(150%) brightness(120%);
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.6);
+            }
+        }
+        
+        .clickable {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .clickable:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        
+        // Audio component for AI voice
+        const VoicePlayer = ({ text }) => {
+            const [isPlaying, setIsPlaying] = useState(false);
+            
+            const playVoice = () => {
+                if (!isPlaying) {
+                    setIsPlaying(true);
+                    // In a real implementation, we would use a text-to-speech API here
+                    console.log(`Playing AI voice: ${text}`);
+                    setTimeout(() => setIsPlaying(false), 2000);
+                }
+            };
+            
+            return (
+                <button onClick={playVoice} className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md mt-2">
+                    {isPlaying ? "Playing..." : "Play AI Voice"}
+                </button>
+            );
+        };
+        
+        // Image component with glow effect
+        const GlowingImage = ({ src, alt, description }) => {
+            return (
+                <div className="clickable mb-4">
+                    <img 
+                        src={src} 
+                        alt={alt}
+                        className="w-full h-auto rounded-lg shadow-md glow-animation"
+                    />
+                    <p className="mt-2 text-center">{description}</p>
+                    <VoicePlayer text={`This image shows ${description}. It represents ${alt}`} />
+                </div>
+            );
+        };
+        
+        // Topic card component
+        const TopicCard = ({ title, description, imageAlt }) => {
+            return (
+                <div className="bg-white rounded-lg shadow-md p-6 mb-6 clickable">
+                    <h2 className="text-xl font-bold mb-2">{title}</h2>
+                    <p className="mb-4">{description}</p>
+                    <VoicePlayer text={`${title}: ${description}`} />
+                </div>
+            );
+        };
+        
+        // Main App Component
+        const App = () => {
+            const topics = [
+                {
+                    title: "Successful Polygamy Relationships",
+                    description: "In successful polygamous relationships, communication, trust, and mutual respect are paramount. Partners work together to build strong foundations based on love and understanding.",
+                    imageAlt: "Happy family enjoying time together"
+                },
+                {
+                    title: "Green Flags in Polygamy",
+                    description: "Healthy polygamous relationships show signs like open communication, equal consideration for all partners' feelings, and genuine care for each other's well-being.",
+                    imageAlt: "Partners discussing plans together"
+                },
+                {
+                    title: "Concubinage vs Adultery",
+                    description: "Concubinage refers to consensual multiple partnerships with transparency, while adultery involves secrecy and betrayal. Ethical non-monogamy differs significantly from infidelity.",
+                    imageAlt: "Open discussion between partners"
+                },
+                {
+                    title: "Moving On From Wrong People",
+                    description: "Recognizing when relationships aren't serving your growth is crucial. Moving on from incompatible partners allows space for healthier connections to form.",
+                    imageAlt: "Person walking away from negative situation"
+                },
+                {
+                    title: "Ex-Monogamy & Ex-Bigamy",
+                    description: "Transitioning from monogamous or bigamous relationships requires self-reflection and healing. Understanding past patterns helps build more authentic future relationships.",
+                    imageAlt: "Person meditating for inner peace"
+                }
+            ];
+            
+            const images = [
+                {
+                    src: "https://picsum.photos/seed/polygamy1/400/250.jpg",
+                    alt: "Family unity",
+                    description: "A loving family unit demonstrating healthy dynamics"
+                },
+                {
+                    src: "https://picsum.photos/seed/polygamy2/400/250.jpg",
+                    alt: "Communication",
+                    description: "Partners engaged in open and honest conversation"
+                },
+                {
+                    src: "https://picsum.photos/seed/polygamy3/400/250.jpg",
+                    alt: "Support system",
+                    description: "Community support network for polygamous families"
+                },
+                {
+                    src: "https://picsum.photos/seed/polygamy4/400/250.jpg",
+                    alt: "Growth mindset",
+                    description: "Personal development and relationship evolution"
+                },
+                {
+                    src: "https://picsum.photos/seed/polygamy5/400/250.jpg",
+                    alt: "Trust building",
+                    description: "Activities that strengthen bonds between partners"
+                }
+            ];
+            
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-4xl">
+                    <header className="text-center mb-8">
+                        <h1 className="text-3xl font-bold mb-2">Polygamy Relationships</h1>
+                        <p className="text-gray-600">Explore different aspects of ethical non-monogamous relationships</p>
+                    </header>
+                    
+                    <section className="mb-12">
+                        <h2 className="text-2xl font-semibold mb-4">Key Topics</h2>
+                        {topics.map((topic, index) => (
+                            <TopicCard key={index} {...topic} />
+                        ))}
+                    </section>
+                    
+                    <section>
+                        <h2 className="text-2xl font-semibold mb-4">Visual Representations</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {images.map((image, index) => (
+                                <GlowingImage key={index} {...image} />
+                            ))}
+                        </div>
+                    </section>
+                    
+                    <footer className="mt-12 text-center text-gray-500">
+                        <p>Click on any text or image to hear AI voice explanations</p>
+                    </footer>
+                </div>
+            );
+        };
+        
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
